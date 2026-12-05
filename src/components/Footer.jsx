@@ -1,4 +1,5 @@
 import { profile } from '../data.js'
+import { logout } from '../session.js'
 
 export default function Footer() {
   const channels = [
@@ -15,6 +16,7 @@ export default function Footer() {
           <p>{profile.role}</p>
           {channels.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
           <a href="#top">Kembali ke atas</a>
+          <button type="button" onClick={logout}>Keluar</button>
         </div>
       </div>
     </footer>

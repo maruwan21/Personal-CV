@@ -3,11 +3,11 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/instrument-sans'
 import '@fontsource-variable/jetbrains-mono'
-import App from './App.jsx'
+import Gate from './Gate.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <App />
+    <Gate />
   </React.StrictMode>,
 )

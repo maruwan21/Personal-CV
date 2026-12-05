@@ -6,7 +6,7 @@ const STRAP = 130 // panjang tali saat diam, px
 
 export default function IdCard() {
   const reduced = useReducedMotion()
-  const [noPhoto, setNoPhoto] = useState(false)
+  const [noPhoto, setNoPhoto] = useState(!profile.photo)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
   const tilt = useSpring(useTransform(x, [-240, 240], [16, -16]), { stiffness: 140, damping: 9 })
@@ -54,7 +54,7 @@ export default function IdCard() {
                 <circle cx="50" cy="37" r="19" />
                 <path d="M14 100c2-26 18-38 36-38s34 12 36 38z" />
               </svg>
-              <span>Taruh foto di public/foto.jpg</span>
+              <span>Taruh foto di private/foto.jpg</span>
             </div>
           ) : (
             <img src={profile.photo} alt={`Foto ${profile.name}`} draggable="false" onError={() => setNoPhoto(true)} />

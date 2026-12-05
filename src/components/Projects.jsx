@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { projects } from '../data.js'
 
+// Nama klien diambil dari data, supaya tidak tertulis di kode yang tidak terenkripsi.
+const countBy = projects.reduce((n, p) => n.set(p.client, (n.get(p.client) ?? 0) + 1), new Map())
+const main = [...countBy].filter(([client, n]) => client && n >= 3).map(([client]) => client)
 const filters = [
   ['Semua', () => true],
-  ['Trakindo', (p) => p.client === 'Trakindo'],
-  ['Frisian Flag', (p) => p.client === 'Frisian Flag Indonesia'],
-  ['Lainnya', (p) => p.client !== 'Trakindo' && p.client !== 'Frisian Flag Indonesia'],
+  ...main.map((client) => [client.replace(/ Indonesia$/, ''), (p) => p.client === client]),
+  ['Lainnya', (p) => !main.includes(p.client)],
 ]
 const LIMIT = 8
 const ease = [0.22, 1, 0.36, 1]
