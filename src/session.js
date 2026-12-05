@@ -1,6 +1,7 @@
 import vault from 'virtual:vault'
 
 const KEY = 'cv-session'
+const VERSION = vault.body.iv // berubah setiap build
 const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 const decrypt = (key, box) => crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(box.iv) }, key, bytes(box.data))
 
@@ -21,7 +22,7 @@ export async function login(user, code) {
     }
     const aes = await crypto.subtle.importKey('raw', contentKey, 'AES-GCM', false, ['decrypt'])
     const data = JSON.parse(new TextDecoder().decode(await decrypt(aes, vault.body)))
-    try { sessionStorage.setItem(KEY, JSON.stringify(data)) } catch { /* penyimpanan penuh atau diblokir */ }
+    try { sessionStorage.setItem(KEY, JSON.stringify({ version: VERSION, data })) } catch { /* penyimpanan penuh atau diblokir */ }
     return data
   }
   return null
@@ -29,7 +30,12 @@ export async function login(user, code) {
 
 // Agar refresh di tab yang sama tidak perlu login ulang.
 export function restore() {
-  try { return JSON.parse(sessionStorage.getItem(KEY)) } catch { return null }
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY))
+    return saved?.version === VERSION ? saved.data : null
+  } catch {
+    return null
+  }
 }
 
 export function logout() {

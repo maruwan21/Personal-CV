@@ -164,6 +164,10 @@ section[id] { scroll-margin-top: 1rem; }
 /* proyek */
 .projects-head { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 2.5rem; }
 .tabs small { opacity: .65; margin-left: .2rem; }
+.company + .company { margin-top: 4rem; }
+.company-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .35rem 2rem; margin-bottom: 1rem; }
+.company-head h3 { font-size: clamp(1.35rem, 2.6vw, 2rem); line-height: 1.2; color: var(--accent); }
+.company-head p { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font: .85rem var(--mono); color: var(--muted); }
 .project-list { position: relative; border-top: 1px solid var(--accent); }
 .project-list > li { position: relative; width: 100%; border-bottom: 1px solid var(--line); isolation: isolate; }
 .project-list > li::before { content: ''; position: absolute; inset: 0; background: var(--panel); transform: scaleY(0); transform-origin: bottom; transition: transform .4s var(--ease); z-index: -1; }
