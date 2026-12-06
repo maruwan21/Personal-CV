@@ -54,7 +54,6 @@ export default function IdCard() {
                 <circle cx="50" cy="37" r="19" />
                 <path d="M14 100c2-26 18-38 36-38s34 12 36 38z" />
               </svg>
-              <span>Taruh foto di private/foto.jpg</span>
             </div>
           ) : (
             <img src={profile.photo} alt={`Foto ${profile.name}`} draggable="false" onError={() => setNoPhoto(true)} />

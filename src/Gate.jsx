@@ -8,7 +8,7 @@ const App = lazy(() => import('./App.jsx'))
 
 function open(data) {
   hydrate(data)
-  document.title = `${data.profile.name} | ${data.profile.role}`
+  document.title = data.profile.name
   return true
 }
 
